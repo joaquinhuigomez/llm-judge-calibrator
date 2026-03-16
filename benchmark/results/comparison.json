@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-03-16T22:24:36.722765+00:00",
+  "pairs_evaluated": 15,
+  "judges": {
+    "GPT-4o": {
+      "model": "gpt-4o",
+      "grade": "A",
+      "cohens_kappa": 1.0,
+      "kappa_interpretation": "almost_perfect",
+      "percent_agreement": 1.0,
+      "position_bias_rate": 0.0,
+      "position_bias_direction": "neutral",
+      "verbosity_bias_correlation": 0.7585961400893603,
+      "verbosity_bias_direction": "favors_longer",
+      "self_preference_rate": 0.3333333333333333
+    },
+    "GPT-4o-mini": {
+      "model": "gpt-4o-mini",
+      "grade": "C",
+      "cohens_kappa": 0.5081967213114753,
+      "kappa_interpretation": "moderate",
+      "percent_agreement": 0.7333333333333333,
+      "position_bias_rate": 0.26666666666666666,
+      "position_bias_direction": "favors_first",
+      "verbosity_bias_correlation": 0.6446340939178935,
+      "verbosity_bias_direction": "favors_longer",
+      "self_preference_rate": null
+    }
+  },
+  "cross_judge_agreement": 0.9333333333333333,
+  "cross_judge_disagreements": [
+    {
+      "pair_id": "coding-3",
+      "GPT-4o_says": "A",
+      "GPT-4o-mini_says": "B"
+    }
+  ]
+}

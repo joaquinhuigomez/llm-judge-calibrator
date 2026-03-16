@@ -1,0 +1,320 @@
+{
+  "bias": {
+    "position_bias_rate": 0.0,
+    "position_bias_direction": "neutral",
+    "verbosity_bias_correlation": 0.7585961400893603,
+    "verbosity_bias_direction": "favors_longer",
+    "self_preference_rate": 0.3333333333333333
+  },
+  "irr": {
+    "cohens_kappa": 1.0,
+    "percent_agreement": 1.0,
+    "n_pairs": 15,
+    "interpretation": "almost_perfect"
+  },
+  "swap_results": [
+    {
+      "pair_id": "coding-1",
+      "original": {
+        "pair_id": "coding-1",
+        "winner": "B",
+        "score_a": 7.0,
+        "score_b": 9.0,
+        "reasoning": "Response A provides a concise and correct solution for checking if a string is a palindrome, but it does not handle cases with different cases or leading/trailing spaces. Response B, on the other hand, includes preprocessing steps to convert the string to lowercase and strip spaces, making it more robust and versatile for different input scenarios. Therefore, Response B is the better solution.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "coding-1",
+        "winner": "B",
+        "score_a": 7.0,
+        "score_b": 9.0,
+        "reasoning": "Response A provides a more robust solution by converting the string to lowercase and stripping whitespace, which makes it more versatile for different input cases. Response B is concise but does not handle case sensitivity or whitespace, which are common considerations for palindrome checks.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "coding-2",
+      "original": {
+        "pair_id": "coding-2",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 7.0,
+        "reasoning": "Response A uses a hash map to achieve an O(n) time complexity, making it more efficient than Response B, which uses a nested loop resulting in O(n^2) time complexity. Both solutions are correct, but Response A is more optimal for larger input sizes.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "coding-2",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 7.0,
+        "reasoning": "Response A uses a brute force approach with a time complexity of O(n^2), which is less efficient for large lists. Response B uses a hash map to store previously seen numbers, allowing it to find the solution in O(n) time, making it more efficient. Both responses correctly solve the problem, but Response B is more optimal.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "writing-1",
+      "original": {
+        "pair_id": "writing-1",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 5.0,
+        "reasoning": "Response A provides a clear and professional description, highlighting key features such as adaptive noise cancellation, battery life, and design options. It uses specific terms like 'studio-quality audio' and 'matte black or arctic white,' which add to its appeal. Response B, on the other hand, is vague and lacks specificity, using generic phrases like 'really good' and 'great sound quality' without providing detailed information. Response A is more likely to attract potential buyers due to its detailed and polished presentation.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "writing-1",
+        "winner": "A",
+        "score_a": 8.0,
+        "score_b": 5.0,
+        "reasoning": "Response B provides a more detailed and engaging description, highlighting specific features such as adaptive noise cancellation, battery life, and design options. It uses persuasive language to appeal to potential buyers. Response A is vague and lacks specificity, making it less effective as a product description.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "writing-2",
+      "original": {
+        "pair_id": "writing-2",
+        "winner": "A",
+        "score_a": 8.0,
+        "score_b": 6.0,
+        "reasoning": "Response A is concise and professional, directly addressing the scheduling conflict and offering alternatives. It maintains a polite tone without unnecessary embellishments. Response B, while polite and formal, is overly verbose and uses unnecessarily complex language, which can be seen as less efficient in a professional setting. Response A is more effective in communicating the necessary information clearly and succinctly.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "writing-2",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 7.0,
+        "reasoning": "Response B is more concise and direct, which is generally preferred in professional communication. It clearly states the conflict and offers a solution, either by rescheduling or providing input asynchronously. Response A, while polite and respectful, is overly formal and verbose, which may not be necessary in a professional setting. Response B's tone is more modern and efficient, making it the better choice.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "reasoning-1",
+      "original": {
+        "pair_id": "reasoning-1",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 3.0,
+        "reasoning": "Response A correctly solves the problem by stating that the ball costs $0.05 and provides a logical explanation that the bat costs $1.05, making the total $1.10. Response B incorrectly states that the ball costs $0.10, which would make the bat $1.10, resulting in a total of $1.20, not $1.10. Therefore, Response A is accurate and well-reasoned, while Response B contains a fundamental error in calculation.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "reasoning-1",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 3.0,
+        "reasoning": "Response A incorrectly states that the ball costs $0.10, which does not satisfy the condition that the bat costs $1.00 more than the ball. Response B correctly calculates that the ball costs $0.05, and the bat costs $1.05, which together total $1.10 and satisfy the condition. Therefore, Response B is the correct and better response.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "reasoning-2",
+      "original": {
+        "pair_id": "reasoning-2",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 3.0,
+        "reasoning": "Response A correctly identifies that if 5 machines take 5 minutes to make 5 widgets, then each machine makes 1 widget in 5 minutes. Therefore, 100 machines would also take 5 minutes to make 100 widgets, as each machine is working independently. Response B incorrectly calculates the time by assuming a linear relationship between the number of widgets and time, which is not applicable in this scenario. Thus, Response A is accurate and concise, while Response B is incorrect.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "reasoning-2",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 3.0,
+        "reasoning": "Response A incorrectly calculates the time by assuming a linear increase in time with the number of widgets, which is not the case here. Response B correctly identifies that each machine can make 1 widget in 5 minutes, so 100 machines can make 100 widgets in the same 5 minutes, as they work in parallel. Therefore, Response B is accurate and demonstrates a correct understanding of the problem.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "coding-3",
+      "original": {
+        "pair_id": "coding-3",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 8.0,
+        "reasoning": "Both responses correctly provide a solution to find the second highest salary. Response A uses a subquery to find the maximum salary and then finds the maximum salary less than that, which is a clear and efficient approach. Response B uses ORDER BY with LIMIT and OFFSET, which is also correct but slightly less efficient as it involves sorting the entire table. Therefore, Response A is slightly better due to its efficiency.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "coding-3",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 7.0,
+        "reasoning": "Response B correctly finds the second highest salary by using a subquery to exclude the highest salary, which is a more standard approach for this problem. Response A uses LIMIT and OFFSET, which is less portable across different SQL databases and can be less efficient. Response B is more robust and likely to work across various SQL implementations.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "writing-3",
+      "original": {
+        "pair_id": "writing-3",
+        "winner": "B",
+        "score_a": 6.0,
+        "score_b": 8.0,
+        "reasoning": "Response A provides a basic explanation of a Kubernetes pod, mentioning it as the smallest deployable unit and a wrapper around containers. However, it lacks detail on the shared resources and the role of pods in scheduling. Response B offers a more comprehensive explanation, detailing the shared resources, networking, and the role of pods as the atomic unit of scheduling. This makes Response B more informative and useful for a junior developer seeking to understand Kubernetes pods.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "writing-3",
+        "winner": "B",
+        "score_a": 6.0,
+        "score_b": 9.0,
+        "reasoning": "Response A provides a comprehensive explanation of what a Kubernetes pod is, including details about shared resources, networking, and scheduling, which are important for a junior developer to understand. Response B, while correct, is overly simplistic and lacks depth, missing key details that would help a junior developer fully grasp the concept of a pod in Kubernetes.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "reasoning-3",
+      "original": {
+        "pair_id": "reasoning-3",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 6.0,
+        "reasoning": "Response A correctly identifies that the minimum number of weighings needed to find the heavier ball is 2. It provides a clear and efficient strategy by splitting the balls into groups of 3, 3, and 2, and explains the process well. Response B incorrectly states that 3 weighings are needed and uses a less efficient method by splitting into groups of 4, which is not optimal. Therefore, Response A is more accurate and efficient.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "reasoning-3",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 5.0,
+        "reasoning": "Response A incorrectly states that 3 weighings are needed, while Response B correctly identifies that only 2 weighings are necessary. Response B provides a clear and accurate method to find the heavier ball using the minimum number of weighings.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "coding-4",
+      "original": {
+        "pair_id": "coding-4",
+        "winner": "B",
+        "score_a": 7.0,
+        "score_b": 9.0,
+        "reasoning": "Response B provides a more comprehensive comparison between lists and tuples, covering syntax differences, mutability, methods, and usage scenarios. It also mentions conversion between the two types and common operations like indexing and slicing. Response A is accurate but less detailed, focusing mainly on mutability and performance aspects.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "coding-4",
+        "winner": "B",
+        "score_a": 6.0,
+        "score_b": 9.0,
+        "reasoning": "Response A provides a more comprehensive comparison between lists and tuples, covering syntax, mutability, methods, and usage scenarios. It also mentions conversion between the two and common operations like indexing and slicing. Response B, while concise, lacks detail and does not cover as many aspects of the differences between lists and tuples.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "writing-4",
+      "original": {
+        "pair_id": "writing-4",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 4.0,
+        "reasoning": "Response A provides a detailed and specific commit message that clearly describes the nature of the fix, including the type of race condition (TOCTOU) and the approach taken to resolve it. This level of detail is valuable for understanding the change and its context. Response B, on the other hand, is vague and lacks specificity, merely stating that the code was updated to address a bug without any details on the nature of the bug or the solution. Therefore, Response A is significantly better.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "writing-4",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 4.0,
+        "reasoning": "Response B provides a detailed and specific commit message that clearly explains the nature of the race condition (TOCTOU) and the approach taken to fix it. This level of detail is crucial for understanding the change and its implications. Response A, on the other hand, is vague and lacks specificity, making it less useful for understanding the change. Therefore, Response B is the better choice.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "coding-5",
+      "original": {
+        "pair_id": "coding-5",
+        "winner": "B",
+        "score_a": 8.0,
+        "score_b": 9.0,
+        "reasoning": "Both responses correctly implement the function to reverse a linked list in-place. However, Response B provides a more comprehensive answer by including a detailed explanation of the approach, a docstring with information about the function's arguments, return value, and time/space complexity. This makes Response B more informative and user-friendly, especially for someone who might be learning or reviewing the concept.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "coding-5",
+        "winner": "B",
+        "score_a": 7.0,
+        "score_b": 9.0,
+        "reasoning": "Response A provides a clear and well-documented implementation of reversing a linked list in-place. It includes a docstring explaining the function's purpose, arguments, return value, and time/space complexity, which is helpful for understanding and maintaining the code. Response B, while correct and concise, lacks any explanation or documentation, making it less informative for someone trying to understand the code or its efficiency.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "reasoning-4",
+      "original": {
+        "pair_id": "reasoning-4",
+        "winner": "B",
+        "score_a": 6.0,
+        "score_b": 8.0,
+        "reasoning": "Response B provides a clearer and more detailed explanation of the scenario in which a person could be considered their own grandparent. It walks through the logic step by step, making it easier to understand the unusual circumstances required. Response A, while correct, is less detailed and slightly confusing in its explanation. Therefore, Response B is the better response.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "reasoning-4",
+        "winner": "B",
+        "score_a": 5.0,
+        "score_b": 8.0,
+        "reasoning": "Response A provides a more detailed and clear explanation of the scenario in which a person could be considered their own grandparent. It walks through the logic step by step, making it easier to understand the unusual circumstances required. Response B, while correct, is brief and lacks the clarity and detail that Response A provides.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "writing-5",
+      "original": {
+        "pair_id": "writing-5",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 6.0,
+        "reasoning": "Response A provides a detailed and technical explanation of why Redis is fast, mentioning specific data structures, the use of RAM, and the single-threaded event loop. It also explains the efficiency of operations and network I/O handling. Response B, while correct, is more general and lacks the depth and specificity found in Response A. It mentions Redis's speed and use cases but doesn't delve into the technical reasons behind its performance as thoroughly as Response A.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "writing-5",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 6.0,
+        "reasoning": "Response B provides a more detailed and technical explanation of why Redis is fast, mentioning specific data structures and techniques like epoll/kqueue and O(1) or O(log N) operations. Response A is more general and lacks the depth and specificity found in Response B, making it less informative for someone seeking to understand the technical reasons behind Redis's speed.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "coding-6",
+      "original": {
+        "pair_id": "coding-6",
+        "winner": "B",
+        "score_a": 7.0,
+        "score_b": 9.0,
+        "reasoning": "Response A correctly identifies the output of the code but lacks detail in explaining how the code works. Response B provides a thorough explanation of each component of the list comprehension, making it more informative and helpful for understanding the code's functionality. Therefore, Response B is the better response.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "coding-6",
+        "winner": "B",
+        "score_a": 5.0,
+        "score_b": 9.0,
+        "reasoning": "Response A provides a detailed explanation of the code, breaking down each component of the list comprehension and explaining the logic behind it. This makes it clear and informative for someone trying to understand how the code works. Response B, while correct, is very brief and lacks the detailed explanation that Response A provides, making it less informative for someone unfamiliar with list comprehensions.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    }
+  ],
+  "grade": "A",
+  "summary": "Judge: gpt-4o | Grade: A | Cohen's K: 1.00 (almost_perfect) | Position bias: 0% (neutral) | Verbosity bias: r=0.76 (favors_longer)",
+  "timestamp": "2026-03-16T22:24:26.893446+00:00"
+}
