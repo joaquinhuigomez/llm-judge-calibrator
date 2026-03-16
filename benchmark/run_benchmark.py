@@ -27,6 +27,7 @@ from calibrator.irr import cohens_kappa, percent_agreement, interpret_kappa
 JUDGES = [
     {"model": "gpt-4o", "label": "GPT-4o"},
     {"model": "gpt-4o-mini", "label": "GPT-4o-mini"},
+    {"model": "claude-sonnet-4-20250514", "label": "Claude Sonnet 4"},
 ]
 
 INPUT_FILE = Path(__file__).parent / "eval_pairs.jsonl"
@@ -125,35 +126,39 @@ async def main():
             "self_preference_rate": r.bias.self_preference_rate,
         }
 
-    # Cross-judge agreement: how often do the two judges agree on the winner?
+    # Cross-judge agreement: pairwise comparison across all judges
     print(f"\n--- Cross-Judge Agreement ---")
     judge_labels = list(results.keys())
-    j1_results = results[judge_labels[0]]["swap_results"]
-    j2_results = results[judge_labels[1]]["swap_results"]
+    comparison["cross_judge"] = {}
 
-    agree = 0
-    disagree_pairs = []
-    for r1, r2 in zip(j1_results, j2_results):
-        # Use original judgment winner for cross-comparison
-        if r1.original.winner == r2.original.winner:
-            agree += 1
-        else:
-            disagree_pairs.append({
-                "pair_id": r1.pair_id,
-                f"{judge_labels[0]}_says": r1.original.winner,
-                f"{judge_labels[1]}_says": r2.original.winner,
-            })
+    for i in range(len(judge_labels)):
+        for j in range(i + 1, len(judge_labels)):
+            l1, l2 = judge_labels[i], judge_labels[j]
+            r1_list = results[l1]["swap_results"]
+            r2_list = results[l2]["swap_results"]
 
-    cross_agreement = agree / len(pairs) if pairs else 0
-    print(f"  {judge_labels[0]} vs {judge_labels[1]}: {cross_agreement*100:.1f}% agreement ({agree}/{len(pairs)})")
+            agree = 0
+            disagree_pairs = []
+            for r1, r2 in zip(r1_list, r2_list):
+                if r1.original.winner == r2.original.winner:
+                    agree += 1
+                else:
+                    disagree_pairs.append({
+                        "pair_id": r1.pair_id,
+                        f"{l1}_says": r1.original.winner,
+                        f"{l2}_says": r2.original.winner,
+                    })
 
-    if disagree_pairs:
-        print(f"\n  Disagreements:")
-        for d in disagree_pairs:
-            print(f"    {d['pair_id']}: {judge_labels[0]}={d[f'{judge_labels[0]}_says']}, {judge_labels[1]}={d[f'{judge_labels[1]}_says']}")
+            cross_agreement = agree / len(pairs) if pairs else 0
+            print(f"  {l1} vs {l2}: {cross_agreement*100:.1f}% agreement ({agree}/{len(pairs)})")
+            if disagree_pairs:
+                for d in disagree_pairs:
+                    print(f"    {d['pair_id']}: {l1}={d[f'{l1}_says']}, {l2}={d[f'{l2}_says']}")
 
-    comparison["cross_judge_agreement"] = cross_agreement
-    comparison["cross_judge_disagreements"] = disagree_pairs
+            comparison["cross_judge"][f"{l1}_vs_{l2}"] = {
+                "agreement": cross_agreement,
+                "disagreements": disagree_pairs,
+            }
 
     # Per-pair detail: which pairs cause the most trouble?
     print(f"\n--- Position-Swap Inconsistencies (per pair) ---")

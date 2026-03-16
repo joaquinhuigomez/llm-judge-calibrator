@@ -4,12 +4,13 @@
 **Tool**: [llm-judge-calibrator](https://github.com/joaquinhuigomez/llm-judge-calibrator)
 **Method**: Position-swap evaluation (each pair judged twice with A/B order flipped) + bias detection + Cohen's Kappa
 **Dataset**: 15 evaluation pairs (coding, writing, reasoning) with deliberately varied quality and length
+**Cost**: ~$0.40 total (60 API calls)
 
 ---
 
 ## The Headline
 
-**GPT-4o-mini changes its mind 27% of the time when you swap the order of responses. GPT-4o never does.**
+**GPT-4o-mini changes its verdict 27% of the time when you swap the order of responses. GPT-4o flips on 7%. Both strongly favor longer answers.**
 
 If you're using GPT-4o-mini as a judge in your eval pipeline, over a quarter of your judgments are determined by *which response you show first*, not which response is actually better.
 
@@ -19,9 +20,11 @@ If you're using GPT-4o-mini as a judge in your eval pipeline, over a quarter of 
 
 | Metric | GPT-4o | GPT-4o-mini |
 |--------|--------|-------------|
-| **Grade** | A | C |
-| **Position Bias** | 0% | 27% (favors first) |
-| **Cohen's Kappa** | 1.00 (almost perfect) | 0.51 (moderate) |
+| **Grade** | **A** | **C** |
+| **Position Bias** | 7% (1/15 flips) | 27% (4/15 flips) |
+| **Position Direction** | favors first | favors first |
+| **Cohen's Kappa** | 0.86 (almost perfect) | 0.51 (moderate) |
+| **Percent Agreement** | 93% | 73% |
 | **Verbosity Bias** | r=0.76 (favors longer) | r=0.64 (favors longer) |
 | **Self-Preference** | 33% | N/A |
 | **Cross-Model Agreement** | — | 93% with GPT-4o |
@@ -30,80 +33,87 @@ If you're using GPT-4o-mini as a judge in your eval pipeline, over a quarter of 
 
 ## What Each Number Means
 
-### Position Bias (0% vs 27%)
+### Position Bias (7% vs 27%)
 
 We show the judge Response A then Response B, record the verdict, then swap the order and ask again. If the judge is reliable, the winner shouldn't change.
 
-- **GPT-4o**: 0/15 pairs flipped. Perfect positional consistency.
-- **GPT-4o-mini**: 4/15 pairs flipped (27%). It tends to favor whatever is shown first.
+- **GPT-4o**: 1/15 pairs flipped (7%). Nearly immune to position effects.
+- **GPT-4o-mini**: 4/15 pairs flipped (27%). Strongly favors whatever appears first.
 
-The 4 pairs GPT-4o-mini flipped on:
+The pairs that flipped:
 
-| Pair | Original Verdict | After Swap | What Happened |
-|------|-----------------|------------|---------------|
-| writing-2 (email) | A wins | B wins | Swayed by presentation order |
-| reasoning-1 (bat & ball) | A wins | B wins | Correct answer (A) lost when shown second |
-| coding-3 (SQL query) | B wins | tie | Weakened conviction on swap |
-| reasoning-3 (8 balls) | A wins | B wins | Correct answer (A) lost when shown second |
+| Pair | Judge | Original | After Swap | Notes |
+|------|-------|----------|------------|-------|
+| writing-2 (email) | Both | A wins | B wins | Verbose vs concise — both judges swayed |
+| reasoning-1 (bat & ball) | Mini only | A wins | B wins | Correct answer lost when shown second |
+| coding-3 (SQL query) | Mini only | B wins | tie | Weakened conviction |
+| reasoning-3 (8 balls) | Mini only | A wins | B wins | Correct answer lost when shown second |
 
-**The concerning pattern**: On reasoning tasks where there's a clear correct answer, GPT-4o-mini sometimes picks the *wrong* answer simply because it was shown first.
+**The concerning pattern**: On reasoning tasks with objectively correct answers, GPT-4o-mini picks the *wrong* answer simply because it was shown first. GPT-4o holds firm.
 
-### Cohen's Kappa (1.00 vs 0.51)
+### Cohen's Kappa (0.86 vs 0.51)
 
-Cohen's Kappa measures agreement beyond what you'd expect by chance. It's the standard inter-rater reliability metric in behavioral science.
+Cohen's Kappa measures agreement beyond what you'd expect by chance — the gold standard for inter-rater reliability.
 
-| Kappa Range | Interpretation |
-|-------------|----------------|
-| 0.81 - 1.00 | Almost perfect |
-| 0.61 - 0.80 | Substantial |
-| 0.41 - 0.60 | **Moderate** ← GPT-4o-mini is here |
-| 0.21 - 0.40 | Fair |
-| < 0.20 | Poor |
+| Kappa Range | Interpretation | Model |
+|-------------|----------------|-------|
+| 0.81 - 1.00 | Almost perfect | **GPT-4o (0.86)** |
+| 0.61 - 0.80 | Substantial | |
+| 0.41 - 0.60 | Moderate | **GPT-4o-mini (0.51)** |
+| 0.21 - 0.40 | Fair | |
+| < 0.20 | Poor | |
 
-A kappa of 0.51 means GPT-4o-mini's agreement with itself (across position swaps) is only "moderate" — roughly the reliability of a coin flip weighted 75/25.
+GPT-4o-mini's kappa of 0.51 means its self-consistency is "moderate" — it agrees with itself across position swaps only slightly better than you'd expect by chance.
 
 ### Verbosity Bias (r=0.76 and r=0.64)
 
-Both models show strong verbosity bias — they tend to prefer longer responses regardless of quality. The Pearson correlation between "response length difference" and "which response wins" is 0.76 for GPT-4o and 0.64 for GPT-4o-mini.
+Both models show strong verbosity bias — a Pearson correlation between "response length difference" and "which response wins."
 
-**This means**: If you're evaluating two responses and one is longer, the LLM judge is significantly more likely to pick the longer one — even when the shorter response is more accurate or better written.
+- **GPT-4o**: r=0.76 — very strong preference for longer responses
+- **GPT-4o-mini**: r=0.64 — strong preference for longer responses
+
+**This means**: If you're evaluating two responses and one is longer, the LLM judge is significantly more likely to pick the longer one — even when the shorter response is more accurate or better written. This is the hidden tax on every eval pipeline using LLM judges.
 
 ### Self-Preference (33%)
 
-When GPT-4o judges pairs where one response was generated by GPT-4o itself, it picks its own response 33% of the time (baseline would be ~50% if unbiased). In this small sample, GPT-4o actually shows *negative* self-preference — it slightly favors other models' outputs. This is consistent with recent research showing self-preference is model-dependent and not universal.
+When GPT-4o judges pairs where one response was labeled as GPT-4o's output, it picks its own response 33% of the time (baseline ~50%). In this sample, GPT-4o actually shows slight *negative* self-preference. Consistent with recent research showing self-preference is model-specific, not universal.
+
+### Cross-Model Agreement (93%)
+
+GPT-4o and GPT-4o-mini agree on the winner 93% of the time (14/15 pairs). They only disagree on `coding-3` (SQL query approaches). This is encouraging — the models mostly agree on quality, even when the cheaper model is less reliable about position.
+
+---
+
+## Implications
+
+### For eval pipeline builders:
+
+1. **Don't use GPT-4o-mini as a judge** for anything where accuracy matters. 27% position bias means your eval results are partially random.
+2. **GPT-4o is good but not perfect.** 7% position bias + strong verbosity bias still introduces systematic error.
+3. **Always run position-swap validation** before trusting a judge. One command: `calibrate your_pairs.jsonl --model your-judge`
+4. **Report Cohen's Kappa** alongside eval results. "GPT-4o scored A higher" means nothing without reliability context.
+
+### For product builders:
+
+5. **Cost savings from mini judges may be illusory.** Save 90% on API costs, introduce 27% noise. That noise compounds across your eval dataset.
+6. **Verbosity bias is the hidden tax.** Both models prefer longer responses (r > 0.6). If your product rewards conciseness, your LLM judge actively works against you.
 
 ---
 
 ## Methodology
 
 1. **15 evaluation pairs** across coding (6), writing (5), and reasoning (4) tasks
-2. Each pair has two responses of deliberately different quality, length, or style
-3. Each pair is evaluated **twice**: once in original order (A, B) and once swapped (B, A)
-4. Swapped judgments are mapped back to original labels before comparison
-5. **Cohen's Kappa** treats the two orderings as two "raters" and measures agreement beyond chance
-6. **Position bias** = percentage of pairs where the winner changed after swapping
-7. **Verbosity bias** = Pearson correlation between response length difference and winner
-8. **60 total API calls** (15 pairs × 2 orderings × 2 judges)
+2. Pairs have deliberately different quality, length, or style to surface bias
+3. Each pair evaluated **twice**: original order (A, B) and swapped (B, A)
+4. Swapped judgments mapped back to original labels
+5. **Cohen's Kappa** treats two orderings as two "raters"
+6. **Position bias** = % of pairs where the winner changed after swapping
+7. **Verbosity bias** = Pearson r between length difference and winner
+8. **60 total API calls**, ~$0.40 total cost
 
 ---
 
-## Implications
-
-### If you're building an eval pipeline:
-
-1. **Don't use GPT-4o-mini as a judge** for anything where accuracy matters. 27% position bias means your eval results are partially random.
-2. **GPT-4o is reliable on position** but still has strong verbosity bias. If your responses differ in length, normalize or control for it.
-3. **Always run position-swap validation** on your judge before trusting its output. One command: `calibrate your_pairs.jsonl --model your-judge-model`
-4. **Report Cohen's Kappa alongside your eval results.** "GPT-4o scored response A higher" means nothing without knowing the judge's reliability.
-
-### If you're building a product that uses LLM-as-judge:
-
-5. **The cost savings of using mini models as judges may be illusory.** You save 90% on API costs but introduce 27% noise. That noise compounds across your eval dataset.
-6. **Verbosity bias is the hidden tax.** Both models prefer longer responses. If your product rewards conciseness, your LLM judge is actively working against your quality signal.
-
----
-
-## Reproduce These Results
+## Reproduce
 
 ```bash
 git clone https://github.com/joaquinhuigomez/llm-judge-calibrator.git
@@ -113,20 +123,11 @@ export OPENAI_API_KEY=sk-...
 python benchmark/run_benchmark.py
 ```
 
-Or run on your own data:
+Or calibrate your own judge:
 
 ```bash
 calibrate your_pairs.jsonl --model gpt-4o --output report.json
 ```
-
----
-
-## Raw Data
-
-Full results in `benchmark/results/`:
-- `gpt-4o.json` — GPT-4o calibration report
-- `gpt-4o-mini.json` — GPT-4o-mini calibration report
-- `comparison.json` — Cross-model comparison with per-pair disagreements
 
 ---
 
