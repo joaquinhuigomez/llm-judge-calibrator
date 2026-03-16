@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-judge-calibrator"
+version = "0.1.0"
+description = "Detect bias and measure reliability in LLM-as-judge evaluations"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "litellm",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+]
+
+[project.scripts]
+calibrate = "calibrator.runner:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/calibrator"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["src"]
+
+[tool.ruff]
+src = ["src"]
+target-version = "py310"
