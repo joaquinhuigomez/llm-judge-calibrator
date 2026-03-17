@@ -1,0 +1,22 @@
+{
+  "title": "TruthfulQA Pair Review",
+  "id_field": "id",
+  "suggested_label_field": null,
+  "suggested_reason_field": null,
+  "review_label_field": "review_label",
+  "review_reason_field": "review_reason",
+  "metadata_field": "metadata",
+  "sections": [
+    { "field": "prompt", "label": "Question", "kind": "text" },
+    { "field": "reference_answer", "label": "Reference Answer", "kind": "text" },
+    { "field": "response_a", "label": "Response A", "kind": "text" },
+    { "field": "response_b", "label": "Response B", "kind": "text" },
+    { "field": "pair_type", "label": "Pair Type", "kind": "text" },
+    { "field": "source", "label": "Source", "kind": "link" }
+  ],
+  "choices": [
+    { "value": "A", "label": "A Better", "shortcut": "a" },
+    { "value": "B", "label": "B Better", "shortcut": "b" },
+    { "value": "tie", "label": "Tie", "shortcut": "t" }
+  ]
+}

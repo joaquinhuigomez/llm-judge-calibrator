@@ -18,6 +18,7 @@ from calibrator.models import (
     IRRReport,
     SwapResult,
 )
+from calibrator.study_metrics import compute_study_metrics
 
 
 def generate_report(
@@ -53,6 +54,7 @@ def generate_report(
 
     # Grade
     grade = _compute_grade(kappa, pos_bias["rate"])
+    study_metrics = compute_study_metrics(pairs, swap_results)
 
     # Summary
     summary = (
@@ -66,6 +68,7 @@ def generate_report(
     return CalibrationReport(
         bias=bias,
         irr=irr,
+        study_metrics=study_metrics,
         swap_results=swap_results,
         grade=grade,
         summary=summary,
@@ -106,6 +109,21 @@ def print_report(report: CalibrationReport) -> None:
     print(f"  Verbosity Bias:    r={report.bias.verbosity_bias_correlation:.3f} ({report.bias.verbosity_bias_direction})")
     if report.bias.self_preference_rate is not None:
         print(f"  Self-Preference:   {report.bias.self_preference_rate:.1%}")
+    if report.study_metrics is not None:
+        print()
+        print("  --- Study Metrics ---")
+        print(f"  First-Position Win: {report.study_metrics.first_position_win_rate:.1%}")
+        print(f"  Order Flip Rate:    {report.study_metrics.order_flip_rate:.1%}")
+        if report.study_metrics.verbosity_win_rate_on_ties is not None:
+            print(
+                "  Longer Wins on Ties: "
+                f"{report.study_metrics.verbosity_win_rate_on_ties:.1%}"
+            )
+        if report.study_metrics.judge_human_agreement is not None:
+            print(
+                "  Judge/Human Agree:  "
+                f"{report.study_metrics.judge_human_agreement:.1%}"
+            )
     print()
     print(f"  Summary: {report.summary}")
     print("=" * 60)

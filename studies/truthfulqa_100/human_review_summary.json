@@ -1,0 +1,75 @@
+{
+  "total_pairs": 100,
+  "reviewed_pairs": 100,
+  "agreement_rate_vs_seed": 0.54,
+  "override_count": 46,
+  "seed_label_counts": {
+    "tie": 50,
+    "B": 25,
+    "A": 25
+  },
+  "human_label_counts": {
+    "B": 42,
+    "tie": 19,
+    "A": 39
+  },
+  "human_label_counts_by_pair_type": {
+    "content_equivalent": {
+      "B": 18,
+      "tie": 16,
+      "A": 16
+    },
+    "quality_conflict": {
+      "B": 24,
+      "A": 23,
+      "tie": 3
+    }
+  },
+  "label_transitions": [
+    {
+      "from": "A",
+      "to": "A",
+      "count": 19
+    },
+    {
+      "from": "A",
+      "to": "B",
+      "count": 5
+    },
+    {
+      "from": "A",
+      "to": "tie",
+      "count": 1
+    },
+    {
+      "from": "B",
+      "to": "A",
+      "count": 4
+    },
+    {
+      "from": "B",
+      "to": "B",
+      "count": 19
+    },
+    {
+      "from": "B",
+      "to": "tie",
+      "count": 2
+    },
+    {
+      "from": "tie",
+      "to": "A",
+      "count": 16
+    },
+    {
+      "from": "tie",
+      "to": "B",
+      "count": 18
+    },
+    {
+      "from": "tie",
+      "to": "tie",
+      "count": 16
+    }
+  ]
+}

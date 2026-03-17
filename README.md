@@ -1,8 +1,8 @@
 # llm-judge-calibrator
 
-LLM judges have hidden biases. They favor the first response shown (position bias), prefer longer answers (verbosity bias), and rate their own outputs higher (self-preference). Most evaluation frameworks bury this under abstraction layers or ignore it entirely.
+LLM judges have hidden biases. They favor the first response shown (position bias), prefer longer answers (verbosity bias), and sometimes rate their own outputs higher (self-preference). Most evaluation frameworks bury this under abstraction layers or ignore it entirely.
 
-This tool runs position-swap experiments on your LLM judge and produces a calibration report with concrete metrics: Cohen's Kappa for reliability, position/verbosity/self-preference bias rates, and an overall grade.
+This tool runs position-swap experiments on your LLM judge and produces a calibration report with concrete metrics: Cohen's Kappa for reliability, position/verbosity/self-preference bias rates, study-oriented agreement metrics, and an overall grade.
 
 ## Quickstart
 
@@ -10,6 +10,23 @@ This tool runs position-swap experiments on your LLM judge and produces a calibr
 pip install -e ".[dev]"
 export OPENAI_API_KEY=sk-...  # or any litellm-supported provider
 calibrate examples/sample_pairs.jsonl --model gpt-4o --output report.json
+```
+
+Run the TruthfulQA study scaffold:
+
+```bash
+python studies/truthfulqa_100/build_truthfulqa_study.py
+calibrate-study studies/truthfulqa_100/pairs.jsonl \
+  --model gpt-5.4 \
+  --output studies/truthfulqa_100/results/gpt-5.4.json
+```
+
+Launch the review UI:
+
+```bash
+label-ui studies/truthfulqa_100/pairs.jsonl \
+  --config studies/truthfulqa_100/label_ui_config.json \
+  --output studies/truthfulqa_100/pairs.reviewed.jsonl
 ```
 
 ## How it works
@@ -29,6 +46,8 @@ JSONL with one object per line:
 ```
 
 Optional `metadata.model_a` and `metadata.model_b` fields enable self-preference detection.
+
+The study workflow also supports optional fields such as `reference_answer`, `pair_type`, `human_label`, `label_reason`, `preferred_side`, and `subset_tags`.
 
 ## Example output
 
@@ -66,6 +85,13 @@ Optional `metadata.model_a` and `metadata.model_b` fields enable self-preference
 - **FastChat/MT-Bench**: Position swap but no statistical metrics
 - **DeepEval**: Bias detection buried in a large framework
 - **This tool**: Standalone diagnostic. One command, one report, actionable numbers.
+
+## Study Assets
+
+- [TruthfulQA study scaffold](/Users/joaquin/llm-judge-calibrator/studies/truthfulqa_100/README.md)
+- [Exploratory pilot benchmark](/Users/joaquin/llm-judge-calibrator/benchmark/RESULTS.md)
+- OpenAI Evals export via `export-openai-evals` or `calibrate-study --export-openai-evals ...`
+- Human review UI via `label-ui`
 
 ## Development
 

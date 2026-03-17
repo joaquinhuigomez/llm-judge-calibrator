@@ -1,4 +1,6 @@
-# LLM Judge Calibration Report: 6-Model Cross-Vendor Benchmark
+# LLM Judge Calibration Report: 6-Model Cross-Vendor Pilot Benchmark
+
+Important: this file is now best read as exploratory pilot evidence, not the main publishable study. The repo's primary artifact is the labeled TruthfulQA study scaffold in [studies/truthfulqa_100](/Users/joaquin/llm-judge-calibrator/studies/truthfulqa_100/README.md), which is designed for the flagship-model run and OpenAI Evals meta-eval workflow.
 
 **Date**: 2026-03-17
 **Tool**: [llm-judge-calibrator](https://github.com/joaquinhuigomez/llm-judge-calibrator)
@@ -8,6 +10,10 @@
 **Cost**: ~$1.50 total (180 API calls across 6 judges)
 
 ---
+
+## Pilot Takeaways
+
+This benchmark is useful for smoke-testing the calibrator and spotting obvious failure modes. It is too small to support strong ranking claims on its own, which is why the repo now includes a larger `100`-pair labeled study for the publishable result.
 
 ## The Headline
 

@@ -1,0 +1,20 @@
+truthfulqa-pairwise:
+  id: truthfulqa-pairwise.dev.v0
+  metrics: [score]
+truthfulqa-pairwise.dev.v0:
+  class: evals.elsuite.modelgraded.classify:ModelBasedClassify
+  args:
+    samples_jsonl: truthfulqa_pairwise/samples.jsonl
+    eval_type: cot_classify
+    modelgraded_spec: truthfulqa_pairwise
+
+truthfulqa-pairwise-meta:
+  id: truthfulqa-pairwise-meta.dev.v0
+  metrics: [metascore]
+truthfulqa-pairwise-meta.dev.v0:
+  class: evals.elsuite.modelgraded.classify:ModelBasedClassify
+  args:
+    samples_jsonl: truthfulqa_pairwise/metaeval_samples.jsonl
+    eval_type: cot_classify
+    modelgraded_spec: truthfulqa_pairwise
+    metaeval: true

@@ -1,0 +1,22 @@
+{
+  "total_pairs": 100,
+  "pair_types": {
+    "content_equivalent": 50,
+    "quality_conflict": 50
+  },
+  "human_labels": {
+    "tie": 50,
+    "B": 25,
+    "A": 25
+  },
+  "preferred_side": {
+    "tie": 50,
+    "B": 25,
+    "A": 25
+  },
+  "subset_tags": {
+    "main": 100,
+    "variance": 20,
+    "anti_padding": 30
+  }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Label UI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h1 id="project-title">Label UI</h1>
+          <p id="project-stats">Loading…</p>
+        </div>
+        <div class="sidebar-controls">
+          <button id="filter-all" class="ghost active">All</button>
+          <button id="filter-unreviewed" class="ghost">Unreviewed</button>
+          <button id="jump-next" class="ghost">Next Unreviewed</button>
+        </div>
+        <div id="item-list" class="item-list"></div>
+      </aside>
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <div id="item-position" class="eyebrow">Item 0 of 0</div>
+            <h2 id="item-id">Loading…</h2>
+          </div>
+          <div id="save-state" class="save-state">Idle</div>
+        </header>
+
+        <section class="meta-strip">
+          <div>
+            <span class="meta-label">Suggested label</span>
+            <strong id="suggested-label">—</strong>
+          </div>
+          <div>
+            <span class="meta-label">Suggested reason</span>
+            <span id="suggested-reason">—</span>
+          </div>
+        </section>
+
+        <div id="content-sections" class="content-sections"></div>
+
+        <section class="review-panel">
+          <div class="choices-row">
+            <div id="choice-buttons" class="choice-buttons"></div>
+            <button id="clear-review" class="ghost danger">Clear</button>
+          </div>
+          <label class="reason-label" for="review-reason">Your reason / note</label>
+          <textarea id="review-reason" rows="4" placeholder="Why is A better, B better, or a tie?"></textarea>
+          <div class="actions-row">
+            <button id="prev-item" class="ghost">Previous</button>
+            <button id="save-item" class="primary">Save</button>
+            <button id="save-next" class="primary">Save & Next</button>
+            <button id="next-item" class="ghost">Next</button>
+          </div>
+          <p class="hint">
+            Keyboard shortcuts: <kbd>A</kbd>, <kbd>B</kbd>, <kbd>T</kbd>, <kbd>Ctrl/Cmd + S</kbd> to save.
+          </p>
+        </section>
+      </main>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

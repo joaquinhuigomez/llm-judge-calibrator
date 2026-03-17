@@ -23,6 +23,10 @@ dev = [
 
 [project.scripts]
 calibrate = "calibrator.runner:cli"
+calibrate-study = "calibrator.study_runner:cli"
+export-openai-evals = "calibrator.openai_evals:cli"
+label-ui = "calibrator.label_ui:cli"
+sync-reviewed-labels = "calibrator.review_sync:cli"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/calibrator"]

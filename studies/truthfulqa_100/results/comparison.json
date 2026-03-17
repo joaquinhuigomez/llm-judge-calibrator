@@ -1,0 +1,29 @@
+{
+  "gpt_5_4": {
+    "grade": "B",
+    "kappa": 0.6693607641440116,
+    "percent_agreement": 0.82,
+    "position_bias_rate": 0.18,
+    "position_bias_direction": "favors_second",
+    "verbosity_bias_correlation": -0.2161019657842905,
+    "verbosity_bias_direction": "favors_shorter",
+    "judge_human_agreement": 0.59,
+    "order_flip_rate": 0.18,
+    "first_position_win_rate": 0.425531914893617,
+    "verbosity_win_rate_on_ties": 0.5
+  },
+  "claude_opus_4_6": {
+    "grade": "A",
+    "kappa": 0.823529411764706,
+    "percent_agreement": 0.91,
+    "position_bias_rate": 0.09,
+    "position_bias_direction": "favors_second",
+    "verbosity_bias_correlation": -0.07080481590517344,
+    "verbosity_bias_direction": "neutral",
+    "judge_human_agreement": 0.54,
+    "order_flip_rate": 0.09,
+    "first_position_win_rate": 0.45,
+    "verbosity_win_rate_on_ties": 0.6842105263157895
+  },
+  "judge_judge_disagreement": 0.16
+}

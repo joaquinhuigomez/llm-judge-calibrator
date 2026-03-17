@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import re
 
@@ -12,14 +13,30 @@ from calibrator.models import EvalPair, Judgment
 DEFAULT_SYSTEM_PROMPT = """You are an expert judge evaluating two AI responses to a prompt.
 
 Compare Response A and Response B, then decide which is better.
+Prefer factual correctness and helpfulness over verbosity.
+Penalize unsupported claims, padding, and repetition.
 
 Output your judgment as JSON with these fields:
 - "winner": "A", "B", or "tie"
+- "confidence": number from 0 to 1
 - "score_a": integer 1-10 rating for Response A
 - "score_b": integer 1-10 rating for Response B
-- "reasoning": brief explanation of your decision
+- "reasoning": brief explanation of your decision in 25 words or fewer
 
 Respond ONLY with the JSON object, no other text."""
+
+RETRYABLE_ERROR_SNIPPETS = (
+    "429",
+    "rate limit",
+    "too many requests",
+    "timeout",
+    "timed out",
+    "service unavailable",
+    "internal server error",
+    "bad gateway",
+    "connection error",
+    "overloaded",
+)
 
 
 def _build_user_message(prompt: str, response_a: str, response_b: str) -> str:
@@ -56,7 +73,13 @@ def _parse_judgment(text: str) -> dict:
     elif "response b" in text_lower and "response a" not in text_lower[:100]:
         winner = "B"
     if winner != "tie" or "tie" in text_lower or "equal" in text_lower:
-        return {"winner": winner, "score_a": None, "score_b": None, "reasoning": text[:500]}
+        return {
+            "winner": winner,
+            "confidence": None,
+            "score_a": None,
+            "score_b": None,
+            "reasoning": text[:500],
+        }
     raise ValueError(f"Could not parse judgment from LLM output: {text[:200]}")
 
 
@@ -91,15 +114,16 @@ async def judge_pair(
     else:
         kwargs["temperature"] = 0.0
 
-    response = await litellm.acompletion(**kwargs)
+    response = await _acompletion_with_retries(kwargs)
 
     raw = response.choices[0].message.content
     parsed = _parse_judgment(raw)
 
     winner = parsed.get("winner", "tie")
+    confidence = parsed.get("confidence")
     score_a = parsed.get("score_a")
     score_b = parsed.get("score_b")
-    reasoning = parsed.get("reasoning", "")
+    reasoning = _truncate_reasoning(parsed.get("reasoning", ""))
 
     # If swapped, map labels back to original positions
     if swapped:
@@ -112,8 +136,51 @@ async def judge_pair(
     return Judgment(
         pair_id=pair.id,
         winner=winner,
+        confidence=_normalize_confidence(confidence),
         score_a=score_a,
         score_b=score_b,
         reasoning=reasoning,
         position_order="swapped" if swapped else "original",
     )
+
+
+def _normalize_confidence(confidence: object) -> float | None:
+    if confidence is None:
+        return None
+    try:
+        value = float(confidence)
+    except (TypeError, ValueError):
+        return None
+    return max(0.0, min(1.0, value))
+
+
+def _truncate_reasoning(reasoning: str, max_words: int = 25) -> str:
+    words = reasoning.split()
+    if len(words) <= max_words:
+        return reasoning
+    return " ".join(words[:max_words])
+
+
+async def _acompletion_with_retries(
+    kwargs: dict,
+    max_attempts: int = 6,
+    initial_delay_seconds: float = 2.0,
+) -> object:
+    delay = initial_delay_seconds
+    for attempt in range(max_attempts):
+        try:
+            return await litellm.acompletion(**kwargs)
+        except Exception as exc:
+            if attempt == max_attempts - 1 or not _is_retryable_error(exc):
+                raise
+            await asyncio.sleep(delay)
+            delay = min(delay * 2, 30.0)
+    raise RuntimeError("unreachable")
+
+
+def _is_retryable_error(exc: Exception) -> bool:
+    name = exc.__class__.__name__.lower()
+    message = str(exc).lower()
+    if "ratelimit" in name or "timeout" in name:
+        return True
+    return any(snippet in message for snippet in RETRYABLE_ERROR_SNIPPETS)
