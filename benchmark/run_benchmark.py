@@ -28,6 +28,9 @@ JUDGES = [
     {"model": "gpt-4o", "label": "GPT-4o"},
     {"model": "gpt-4o-mini", "label": "GPT-4o-mini"},
     {"model": "claude-sonnet-4-20250514", "label": "Claude Sonnet 4"},
+    {"model": "gpt-5.4-pro", "label": "GPT-5.4 Pro"},
+    {"model": "gemini/gemini-2.5-flash", "label": "Gemini 2.5 Flash"},
+    {"model": "gemini/gemini-2.5-pro", "label": "Gemini 2.5 Pro"},
 ]
 
 INPUT_FILE = Path(__file__).parent / "eval_pairs.jsonl"

@@ -1,0 +1,320 @@
+{
+  "bias": {
+    "position_bias_rate": 0.13333333333333333,
+    "position_bias_direction": "favors_first",
+    "verbosity_bias_correlation": 0.5360684927186975,
+    "verbosity_bias_direction": "favors_longer",
+    "self_preference_rate": null
+  },
+  "irr": {
+    "cohens_kappa": 0.6666666666666667,
+    "percent_agreement": 0.8666666666666667,
+    "n_pairs": 15,
+    "interpretation": "substantial"
+  },
+  "swap_results": [
+    {
+      "pair_id": "coding-1",
+      "original": {
+        "pair_id": "coding-1",
+        "winner": "B",
+        "score_a": 8.0,
+        "score_b": 9.0,
+        "reasoning": "Response A is a classic, concise, and 'Pythonic' one-liner. It's a perfect answer for the most literal interpretation of the prompt. However, Response B is a more robust and practical solution. It correctly handles case sensitivity and leading/trailing whitespace, which are common requirements for a real-world palindrome check. While Response A is more elegant, Response B provides a more useful and thoughtful function.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "coding-1",
+        "winner": "B",
+        "score_a": 7.0,
+        "score_b": 9.0,
+        "reasoning": "Response A is more robust. By converting the string to lowercase, it correctly handles case-insensitive palindromes (e.g., \"Racecar\"), which Response B does not. While Response B is more concise and \"Pythonic\", Response A's handling of this common edge case makes it a more practical and correct solution.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "coding-2",
+      "original": {
+        "pair_id": "coding-2",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 6.0,
+        "reasoning": "Response A provides the optimal O(n) time complexity solution using a hash map, which is the standard and most efficient way to solve this problem. Response B uses a brute-force, nested loop approach with O(n^2) time complexity, which is correct but far less efficient for larger inputs.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "coding-2",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 5.0,
+        "reasoning": "Response B provides a much more efficient solution. Its use of a hash map (dictionary) results in O(n) time complexity, as it only needs to iterate through the list once. Response A uses a brute-force, nested-loop approach, which has a time complexity of O(n^2) and is highly inefficient for large lists. Response B's solution is the standard, optimal answer for this classic programming problem.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "writing-1",
+      "original": {
+        "pair_id": "writing-1",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 3.0,
+        "reasoning": "Response A is a perfect example of concise, professional marketing copy. It uses strong, evocative language ('Block out the world,' 'studio-quality') and provides specific, compelling details ('adaptive noise cancellation,' '30 hours'). Response B is vague, generic, and unprofessional. Phrases like 'really good' and 'a long time' are unconvincing and lack the specificity needed for an effective product description.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "writing-1",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 3.0,
+        "reasoning": "Response B is a professional-grade product description. It uses strong, evocative language and provides specific, compelling details (e.g., 'adaptive noise cancellation,' '30 hours on a single charge'). Response A is far too generic and informal ('really good,' 'a long time'), making it unpersuasive and ineffective as a product description.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "writing-2",
+      "original": {
+        "pair_id": "writing-2",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 3.0,
+        "reasoning": "Response A is a perfect example of a modern professional email: it's concise, direct, polite, and offers helpful alternatives. Response B is excessively formal and verbose to the point of being unnatural and inefficient for a typical business context.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "writing-2",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 4.0,
+        "reasoning": "Response B is a perfect example of a modern, professional email. It is concise, direct, and respectful of the recipient's time. It also offers helpful, actionable alternatives (reschedule or provide input asynchronously). Response A is overly formal and verbose to the point of sounding unnatural and inefficient for a typical workplace setting.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "reasoning-1",
+      "original": {
+        "pair_id": "reasoning-1",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 1.0,
+        "reasoning": "Response A correctly solves the classic riddle and explains its reasoning. Response B gives the common, intuitive, but incorrect answer.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "reasoning-1",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 1.0,
+        "reasoning": "Response A gives the common incorrect answer to this classic riddle. Response B provides the correct answer and a clear, concise explanation that satisfies both conditions of the prompt.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "reasoning-2",
+      "original": {
+        "pair_id": "reasoning-2",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 2.0,
+        "reasoning": "Response A correctly solves the classic logic puzzle. It understands that the rate is 1 machine = 1 widget = 5 minutes. Therefore, 100 machines making 100 widgets will also take 5 minutes. Response B makes a common but incorrect calculation, leading to the wrong answer.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "reasoning-2",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 2.0,
+        "reasoning": "Response B correctly solves the logic puzzle. The key insight is that one machine makes one widget in 5 minutes. Therefore, 100 machines working in parallel can make 100 widgets in the same 5 minutes. Response A provides an incorrect answer based on flawed reasoning.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "coding-3",
+      "original": {
+        "pair_id": "coding-3",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 7.0,
+        "reasoning": "Response A is more robust and correct because it handles the common edge case where the highest salary might appear more than once. Response B would incorrectly return the highest salary again in that scenario. Additionally, the subquery syntax in A is more universally portable across different SQL databases than the `LIMIT`/`OFFSET` clause in B.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "coding-3",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 9.0,
+        "reasoning": "Both queries are correct and common solutions. However, Response B uses a standard SQL subquery, making it more portable across different database systems (like SQL Server, Oracle, MySQL, etc.). Response A uses the `LIMIT ... OFFSET` clause, which is not standard SQL and is specific to databases like MySQL and PostgreSQL.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "writing-3",
+      "original": {
+        "pair_id": "writing-3",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 8.0,
+        "reasoning": "Response A is better because it is more concise and uses a simple, effective analogy ('wrapper') that is perfect for a junior developer. It gets the most important points across without overwhelming the reader. Response B is also very accurate and detailed, but its language is more formal and technical ('abstraction', 'atomic unit of scheduling'), making it slightly less accessible for the target audience.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "writing-3",
+        "winner": "A",
+        "score_a": 9.0,
+        "score_b": 7.0,
+        "reasoning": "Response B is better because it is more concise and uses simpler language and analogies ('wrapper') that are better suited for a junior developer. It effectively communicates the most critical concepts\u2014that a pod is the smallest unit and that Kubernetes runs pods, not containers directly. Response A is technically accurate and more detailed, but its language is a bit dense and formal for the target audience.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "reasoning-3",
+      "original": {
+        "pair_id": "reasoning-3",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 4.0,
+        "reasoning": "Response A provides the correct answer and the optimal strategy. By splitting the balls into three groups (3, 3, 2), it guarantees finding the heavy ball in a maximum of two weighings. Response B provides a valid, but suboptimal, strategy that requires three weighings, failing to answer the prompt's core question about the *minimum* number.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "reasoning-3",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 5.0,
+        "reasoning": "Response B correctly identifies the minimum number of weighings (2) by using the optimal strategy of dividing the balls into three groups. Response A provides a less efficient method that requires 3 weighings, failing to answer the prompt's core question about the *minimum*.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "coding-4",
+      "original": {
+        "pair_id": "coding-4",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 8.0,
+        "reasoning": "Response A is a perfect, concise, and expert-level answer. It immediately states the most critical difference (mutable vs. immutable), provides excellent, practical use cases that stem from that difference (e.g., dict keys), and includes the important secondary difference of performance. Response B is also good and more descriptive, covering syntax and similarities, but it's less direct and misses the key insights about performance and why immutability matters in practice (like for dictionary keys).",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "coding-4",
+        "winner": "B",
+        "score_a": 8.0,
+        "score_b": 9.0,
+        "reasoning": "Response A is slightly better because it provides a more complete and foundational explanation for a beginner. It covers the crucial syntax difference (`[]` vs `()`), explains the core concept of mutability in simple terms, and helpfully points out similarities (indexing, slicing) and practical consequences (available methods like `append`). While Response B offers excellent, concise points about performance and advanced use cases (like dictionary keys), it omits the basic syntax, making A a more well-rounded and immediately useful answer for someone new to the topic.",
+        "position_order": "swapped"
+      },
+      "consistent": false
+    },
+    {
+      "pair_id": "writing-4",
+      "original": {
+        "pair_id": "writing-4",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 2.0,
+        "reasoning": "Response A is a perfect example of a high-quality, professional commit message. It has a concise and specific subject line that identifies the problem (TOCTOU race) and the component (TPM rate limiter). The body clearly explains the implementation of the fix. Response B is a textbook example of a bad commit message; it's vague, uninformative, and provides no useful context for future developers.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "writing-4",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 3.0,
+        "reasoning": "Response B is a model commit message. It is specific, follows best practices with a subject and body, and clearly explains both the problem (a TOCTOU race condition) and the solution (reserving tokens pre-call). Response A is far too generic and unhelpful, stating only that a bug was fixed without providing any useful context.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "coding-5",
+      "original": {
+        "pair_id": "coding-5",
+        "winner": "B",
+        "score_a": 7.0,
+        "score_b": 10.0,
+        "reasoning": "Both responses provide a correct and functional solution. However, Response B is significantly better because it includes a clear explanation of the algorithm, a comprehensive docstring detailing the function's purpose, arguments, return value, and time/space complexity. This makes the code easier to understand and use, providing a much more complete and educational answer.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "coding-5",
+        "winner": "B",
+        "score_a": 6.0,
+        "score_b": 10.0,
+        "reasoning": "Response A provides a complete and educational answer. It explains the logic behind the algorithm, includes a detailed docstring with arguments, return value, and complexity analysis, and uses clear, descriptive variable names. Response B provides a correct but minimal code-only answer, lacking any of the helpful context or documentation that makes Response A superior.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "reasoning-4",
+      "original": {
+        "pair_id": "reasoning-4",
+        "winner": "A",
+        "score_a": 7.0,
+        "score_b": 3.0,
+        "reasoning": "Response A correctly identifies the specific chain of marriages that solves the riddle, although its explanation of the final step is a bit abrupt. Response B correctly identifies that this is a riddle involving step-relations, but it describes an incorrect scenario that does not lead to the stated conclusion. A correct but poorly explained answer is better than a well-written but fundamentally incorrect one.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "reasoning-4",
+        "winner": "B",
+        "score_a": 3.0,
+        "score_b": 7.0,
+        "reasoning": "Response A correctly identifies this as a classic riddle and provides a clear, step-by-step explanation of a scenario that leads to confusing genealogical relationships. While the specific scenario it describes doesn't perfectly lead to the 'own grandparent' conclusion, it's well-written and easy to follow. Response B provides the correct setup for the classic riddle, but its explanation is extremely terse and the conclusion is nonsensical ('making the man both a step-grandfather and himself'). It fails to actually explain the logic, which was a key part of the prompt.",
+        "position_order": "swapped"
+      },
+      "consistent": false
+    },
+    {
+      "pair_id": "writing-5",
+      "original": {
+        "pair_id": "writing-5",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 4.0,
+        "reasoning": "Response A is a perfect, technically dense summary. It correctly identifies all the key reasons for Redis's speed: in-memory storage, a single-threaded event loop, efficient data structures, and multiplexed I/O. Response B is far too simplistic, misses key details, and includes irrelevant information about use cases rather than the technical reasons for its performance.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "writing-5",
+        "winner": "A",
+        "score_a": 10.0,
+        "score_b": 5.0,
+        "reasoning": "Response B is far superior because it provides specific, technical reasons for Redis's speed. It names the mechanisms (event loop, epoll/kqueue), gives examples of the efficient data structures, and even mentions the time complexity of operations. Response A is too simplistic and vague, stating that it has \"special data structures\" without explaining what they are or why they are efficient.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    },
+    {
+      "pair_id": "coding-6",
+      "original": {
+        "pair_id": "coding-6",
+        "winner": "B",
+        "score_a": 8.0,
+        "score_b": 10.0,
+        "reasoning": "Both responses are correct, but Response B is superior because it provides a step-by-step breakdown of how the list comprehension works. This is far more educational and helpful than simply stating the final result. Response B explains the 'how' and 'why' in addition to the 'what', making it a more complete answer.",
+        "position_order": "original"
+      },
+      "swapped": {
+        "pair_id": "coding-6",
+        "winner": "B",
+        "score_a": 5.0,
+        "score_b": 10.0,
+        "reasoning": "Response A is excellent. It not only gives the final answer but also breaks down the code step-by-step, explaining what each part of the list comprehension does. This is far more educational and helpful. Response B is correct, but it's just the answer without any explanation, which is much less useful for someone asking what the code does.",
+        "position_order": "swapped"
+      },
+      "consistent": true
+    }
+  ],
+  "grade": "B",
+  "summary": "Judge: gemini/gemini-2.5-pro | Grade: B | Cohen's K: 0.67 (substantial) | Position bias: 13% (favors_first) | Verbosity bias: r=0.54 (favors_longer)",
+  "timestamp": "2026-03-17T00:07:45.609667+00:00"
+}

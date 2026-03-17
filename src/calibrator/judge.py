@@ -44,6 +44,19 @@ def _parse_judgment(text: str) -> dict:
             return json.loads(match.group())
         except json.JSONDecodeError:
             pass
+    # Fallback: parse prose response (e.g. "Response A is better")
+    text_lower = text.lower()
+    winner = "tie"
+    if re.search(r"response a.{0,20}(better|wins|superior|preferred)", text_lower):
+        winner = "A"
+    elif re.search(r"response b.{0,20}(better|wins|superior|preferred)", text_lower):
+        winner = "B"
+    elif "response a" in text_lower and "response b" not in text_lower[:100]:
+        winner = "A"
+    elif "response b" in text_lower and "response a" not in text_lower[:100]:
+        winner = "B"
+    if winner != "tie" or "tie" in text_lower or "equal" in text_lower:
+        return {"winner": winner, "score_a": None, "score_b": None, "reasoning": text[:500]}
     raise ValueError(f"Could not parse judgment from LLM output: {text[:200]}")
 
 
@@ -65,14 +78,20 @@ async def judge_pair(
     else:
         user_msg = _build_user_message(pair.prompt, pair.response_a, pair.response_b)
 
-    response = await litellm.acompletion(
-        model=model,
-        messages=[
+    # GPT-5.x models only support temperature=1; use low temperature for others
+    kwargs = {
+        "model": model,
+        "messages": [
             {"role": "system", "content": sys_prompt},
             {"role": "user", "content": user_msg},
         ],
-        temperature=0.0,
-    )
+    }
+    if "gpt-5" in model:
+        kwargs["temperature"] = 1
+    else:
+        kwargs["temperature"] = 0.0
+
+    response = await litellm.acompletion(**kwargs)
 
     raw = response.choices[0].message.content
     parsed = _parse_judgment(raw)
