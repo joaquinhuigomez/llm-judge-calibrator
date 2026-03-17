@@ -1,0 +1,15 @@
+{
+  "gpt-5.4": {
+    "pairs": 18,
+    "judge_human_agreement": 1.0,
+    "order_flip_rate": 0.0,
+    "first_position_win_rate": 0.6111111111111112
+  },
+  "claude-opus-4.6": {
+    "pairs": 18,
+    "judge_human_agreement": 1.0,
+    "order_flip_rate": 0.0,
+    "first_position_win_rate": 0.6111111111111112
+  },
+  "judge_judge_disagreement": 0.0
+}

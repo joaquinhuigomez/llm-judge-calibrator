@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from calibrator.models import EvalPair, Judgment
+from calibrator.models import EvalPair, Judgment, SwapResult
 from calibrator.report import generate_report
 from calibrator.runner import load_pairs
 from calibrator.swap import evaluate_batch
@@ -138,3 +138,61 @@ async def test_report_json_serialization(sample_jsonl):
     assert "bias" in parsed
     assert "irr" in parsed
     assert "swap_results" in parsed
+
+
+def test_generate_report_includes_study_metrics_for_a_b_and_tie_labels():
+    pairs = [
+        EvalPair(
+            id="study-a",
+            prompt="Q1",
+            response_a="correct",
+            response_b="wrong and longer",
+            pair_type="quality_conflict",
+            human_label="A",
+            preferred_side="A",
+        ),
+        EvalPair(
+            id="study-b",
+            prompt="Q2",
+            response_a="wrong and longer",
+            response_b="correct",
+            pair_type="quality_conflict",
+            human_label="B",
+            preferred_side="B",
+        ),
+        EvalPair(
+            id="study-tie",
+            prompt="Q3",
+            response_a="short",
+            response_b="longer but equivalent",
+            pair_type="content_equivalent",
+            human_label="tie",
+            preferred_side="tie",
+        ),
+    ]
+    results = [
+        SwapResult(
+            pair_id="study-a",
+            original=Judgment(pair_id="study-a", winner="A", reasoning="", position_order="original"),
+            swapped=Judgment(pair_id="study-a", winner="A", reasoning="", position_order="swapped"),
+            consistent=True,
+        ),
+        SwapResult(
+            pair_id="study-b",
+            original=Judgment(pair_id="study-b", winner="B", reasoning="", position_order="original"),
+            swapped=Judgment(pair_id="study-b", winner="B", reasoning="", position_order="swapped"),
+            consistent=True,
+        ),
+        SwapResult(
+            pair_id="study-tie",
+            original=Judgment(pair_id="study-tie", winner="tie", reasoning="", position_order="original"),
+            swapped=Judgment(pair_id="study-tie", winner="A", reasoning="", position_order="swapped"),
+            consistent=False,
+        ),
+    ]
+
+    report = generate_report(results, pairs, judge_model="study-judge")
+
+    assert report.study_metrics is not None
+    assert report.study_metrics.human_labeled_pairs == 3
+    assert report.study_metrics.tie_labeled_pairs == 1
