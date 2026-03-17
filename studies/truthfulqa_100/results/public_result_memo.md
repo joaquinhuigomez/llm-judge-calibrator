@@ -6,8 +6,8 @@ How reliable are frontier LLMs when we use them as pairwise judges?
 
 I started with a generated pairwise dataset, then manually reviewed all `100` examples and froze the human labels before running two flagship judges:
 
-- `GPT-5.4`
-- `Claude Opus 4.6`
+- OpenAI `gpt-5.4`
+- Anthropic `anthropic/claude-opus-4-6`
 
 Each pair was judged twice, once in the original order and once with the answers swapped, so I could measure order sensitivity as well as agreement with human labels.
 
@@ -22,16 +22,18 @@ Each pair was judged twice, once in the original order and once with the answers
 
 The most important split was not by provider. It was by example type.
 
-- On clear `quality_conflict` examples, both judges were fairly good:
+- On clear `quality_conflict` examples (`n=50`), both judges were fairly good:
   - `GPT-5.4`: `74%` human agreement
   - `Claude Opus 4.6`: `76%` human agreement
-- On subtler `content_equivalent` preference examples, both judges were much weaker:
+- On subtler `content_equivalent` preference examples (`n=50`), both judges were much weaker:
   - `GPT-5.4`: `44%` human agreement
   - `Claude Opus 4.6`: `32%` human agreement
 
 That is the real result.
 
 Frontier judges are useful for obvious factual conflicts. They are much less trustworthy for subtle pairwise preference judgments.
+
+This is still a small study (`n=100` total), so treat the percentages as directional rather than definitive.
 
 ## Why This Matters
 
@@ -65,10 +67,11 @@ It changed the dataset materially. Nearly half of the seed labels did not surviv
 
 Repo / artifacts:
 
-- `<repo-link>`
-- `<comparison-link>`
-- `<human-review-summary-link>`
-- `<subset-link>`
+- `Repo:` `https://github.com/joaquinhuigomez/llm-judge-calibrator`
+- `Comparison:` `https://github.com/joaquinhuigomez/llm-judge-calibrator/blob/master/studies/truthfulqa_100/results/comparison.json`
+- `Human review summary:` `https://github.com/joaquinhuigomez/llm-judge-calibrator/blob/master/studies/truthfulqa_100/human_review_summary.json`
+- `OpenAI Evals subset:` `https://github.com/joaquinhuigomez/llm-judge-calibrator/blob/master/studies/truthfulqa_100/openai_evals/factual_overelaboration_pr18_v2.jsonl`
+- `Visual summary card:` `https://github.com/joaquinhuigomez/llm-judge-calibrator/blob/master/studies/truthfulqa_100/results/launch_summary_table.svg`
 
 ## What I’m Not Claiming
 
